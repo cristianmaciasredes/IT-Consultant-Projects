@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cristian Macías | IT-Consultant-Projects</title>
+  <meta name="description" content="Structured IT Governance, ITIL Operational Workflows, KCS Frameworks, and AI-Ready ServiceNow Knowledge Architecture by Cristian Macías." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            slateDark: '#0B0F19',
+            cardDark: '#111827',
+            accentCyan: '#38BDF8',
+            accentIndigo: '#6366F1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Prevent FOUC (Flash of Unstyled Content) on Theme Load -->
+  <script>
+    (function () {
+      const savedTheme = localStorage.getItem('itcp-theme');
+      if (savedTheme === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    })();
+  </script>
+
+  <!-- Custom Styles for Subtle Technical Grid & Scrollbars -->
+  <style>
+    .bg-tech-grid-dark {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .bg-tech-grid-light {
+      background-image:
+        linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .hero-radial-glow {
+      background: radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.14) 0%, rgba(99, 102, 241, 0.08) 35%, transparent 70%);
+    }
+
+    /* Smooth Modal Animation */
+    .modal-backdrop {
+      transition: opacity 0.2s ease-out;
+    }
+    .modal-panel {
+      transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+    }
+
+    /* Custom subtle scrollbars for code panels */
+    .code-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .code-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .code-scroll::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 9999px;
+    }
+    .code-scroll::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+  </style>
+</head>
+
+<body class="bg-slate-50 text-slate-900 dark:bg-[#0B0F19] dark:text-slate-100 font-sans antialiased selection:bg-sky-400/20 selection:text-sky-600 dark:selection:text-sky-300 transition-colors duration-200 overflow-x-hidden">
+
+  <!-- =========================================================
+       STICKY GLASSMORPHIC NAVBAR
+  ========================================================== -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200/80 dark:border-white/10 bg-white/80 dark:bg-[#0B0F19]/80 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Brand Title -->
+        <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-sky-400 to-indigo-500 text-white shadow-sm shadow-sky-500/20">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 9l3 3-3 3m5 0h3M5 20h14a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </span>
+          <div class="font-mono text-xs sm:text-sm tracking-tight flex items-center">
+            <span class="text-slate-500 dark:text-slate-400 group-hover:text-slate-700 dark:group-hover:text-slate-200 transition-colors">cristianmacias</span>
+            <span class="mx-1.5 text-slate-400 dark:text-slate-600">/</span>
+            <span class="font-semibold text-slate-900 dark:text-white">IT-Consultant-Projects</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#projects" data-i18n="nav.projects" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Projects</a>
+          <a href="#methodology" data-i18n="nav.methodology" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Methodology</a>
+          <a href="#credentials" data-i18n="nav.credentials" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors">Credentials</a>
+        </nav>
+
+        <!-- Right Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Language Toggle (EN / ES) -->
+          <button
+            id="langToggle"
+            type="button"
+            aria-label="Toggle Language"
+            class="inline-flex items-center rounded-lg border border-slate-200 dark:border-white/10 bg-slate-100/80 dark:bg-white/5 p-0.5 font-mono text-xs font-medium transition-colors"
+          >
+            <span id="langEN" class="px-2 py-1 rounded-md transition-colors">EN</span>
+            <span id="langES" class="px-2 py-1 rounded-md transition-colors">ES</span>
+          </button>
+
+          <!-- Theme Toggle (Dark / Light) -->
+          <button
+            id="themeToggle"
+            type="button"
+            aria-label="Toggle Theme"
+            class="inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:text-sky-600 dark:hover:text-sky-400 hover:border-sky-400/50 transition-all"
+          >
+            <!-- Sun Icon (shown in dark mode) -->
+            <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+            </svg>
+            <!-- Moon Icon (shown in light mode) -->
+            <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+            </svg>
+          </button>
+
+          <!-- GitHub Repo Button -->
+          <a
+            href="https://github.com/cristianmaciasredes/IT-Consultant-Projects"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-3.5 py-2 text-xs font-semibold hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors shadow-sm"
+          >
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+            </svg>
+            <span data-i18n="nav.repo">GitHub Repo</span>
+          </a>
+
+          <!-- Mobile Menu Button -->
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Open Navigation Menu"
+            class="md:hidden inline-flex items-center justify-center h-9 w-9 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div id="mobileMenu" class="hidden md:hidden pb-4 pt-2 border-t border-slate-200/80 dark:border-white/10 space-y-2">
+        <a href="#projects" data-i18n="nav.projects" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Projects</a>
+        <a href="#methodology" data-i18n="nav.methodology" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Methodology</a>
+        <a href="#credentials" data-i18n="nav.credentials" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/5">Credentials</a>
+        <a
+          href="https://github.com/cristianmaciasredes/IT-Consultant-Projects"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-semibold text-sky-600 dark:text-sky-400 hover:bg-slate-100 dark:hover:bg-white/5"
+        >
+          <span data-i18n="nav.repo">GitHub Repo</span> &rarr;
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =========================================================
+         HERO SECTION
+    ========================================================== -->
+    <section class="relative overflow-hidden border-b border-slate-200/80 dark:border-white/10">
+      <!-- Subtle Technical Grid & Radial Glow -->
+      <div class="absolute inset-0 bg-tech-grid-light dark:bg-tech-grid-dark pointer-events-none"></div>
+      <div class="absolute inset-0 hero-radial-glow pointer-events-none"></div>
+
+      <div class="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-14 sm:pt-24 sm:pb-20">
+        <div class="max-w-3xl">
+          <!-- Eyebrow Pill Badge -->
+          <div class="inline-flex items-center gap-2 rounded-full border border-sky-500/30 bg-sky-500/10 px-3.5 py-1.5 text-xs font-mono font-medium text-sky-700 dark:text-sky-300 mb-6">
+            <span class="h-2 w-2 rounded-full bg-sky-400 animate-pulse"></span>
+            <span data-i18n="hero.badge">ITSM • Knowledge Management • AI-Ready Documentation</span>
+          </div>
+
+          <!-- Main Headline -->
+          <h1 data-i18n="hero.title" class="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.12] mb-6">
+            Structured IT Governance &amp; AI-Ready Knowledge Architecture
+          </h1>
+
+          <!-- Subtitle -->
+          <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-8 max-w-2xl">
+            A curated portfolio of sanitized ITIL operational workflows, Knowledge-Centered Service (KCS) frameworks, and ServiceNow Knowledge Base optimization templates engineered for Now Assist and enterprise AI Search.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap items-center gap-3.5">
+            <a
+              href="#projects"
+              class="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-sky-500/20 hover:from-sky-400 hover:to-indigo-500 transition-all"
+            >
+              <span data-i18n="hero.ctaPrimary">Explore Projects</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a
+              href="https://github.com/cristianmaciasredes/IT-Consultant-Projects"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 rounded-xl border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 px-5 py-3 text-sm font-semibold text-slate-800 dark:text-slate-100 hover:border-sky-400/60 hover:bg-slate-50 dark:hover:bg-white/10 transition-all"
+            >
+              <span data-i18n="hero.ctaSecondary">View Repository</span>
+              <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Compact 3-Stat Impact Bar -->
+        <div class="mt-14 pt-8 border-t border-slate-200/80 dark:border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div class="flex items-start gap-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#111827]/70 p-4 backdrop-blur-sm">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-500/10 text-sky-600 dark:text-sky-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono text-sm font-semibold text-slate-900 dark:text-white" data-i18n="stats.s1Title">2,000+ KB Articles</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stats.s1Sub">Standardized for enterprise search</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#111827]/70 p-4 backdrop-blur-sm">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-indigo-500/10 text-indigo-600 dark:text-indigo-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono text-sm font-semibold text-slate-900 dark:text-white" data-i18n="stats.s2Title">ITIL &amp; KCS Compliant</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stats.s2Sub">Repeatable governance workflows</div>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3.5 rounded-xl border border-slate-200/80 dark:border-white/10 bg-white/70 dark:bg-[#111827]/70 p-4 backdrop-blur-sm">
+            <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <div class="font-mono text-sm font-semibold text-slate-900 dark:text-white" data-i18n="stats.s3Title">AI Search &amp; Now Assist</div>
+              <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="stats.s3Sub">Semantic-ready documentation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         FEATURED PROJECTS SECTION
+    ========================================================== -->
+    <section id="projects" class="py-16 sm:py-24">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header + Filter Tabs -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <div class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-2" data-i18n="projects.eyebrow">
+              Repository Artifacts
+            </div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="projects.title">
+              Featured Consulting Projects
+            </h2>
+          </div>
+
+          <!-- Category Filter Tabs -->
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Project Categories">
+            <button type="button" data-filter="all" class="filter-btn active px-3.5 py-2 rounded-lg text-xs font-medium transition-all border border-sky-500/40 bg-sky-500/15 text-sky-700 dark:text-sky-300" data-i18n="filter.all">
+              All
+            </button>
+            <button type="button" data-filter="itsm" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400/50" data-i18n="filter.itsm">
+              ITSM &amp; ITIL
+            </button>
+            <button type="button" data-filter="ai-kb" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400/50" data-i18n="filter.aikb">
+              AI &amp; Knowledge Base
+            </button>
+            <button type="button" data-filter="automation" class="filter-btn px-3.5 py-2 rounded-lg text-xs font-medium transition-all border border-slate-200 dark:border-white/10 bg-white dark:bg-white/5 text-slate-600 dark:text-slate-300 hover:border-sky-400/50" data-i18n="filter.automation">
+              Automation
+            </button>
+          </div>
+        </div>
+
+        <!-- Projects Grid -->
+        <div id="projectsGrid" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+          <!-- PROJECT CARD 1: ITIL Three-Strike Rule Workflow -->
+          <article data-category="itsm" class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-sm hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition-all">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-indigo-500/10 px-2.5 py-1 text-[11px] font-medium text-indigo-600 dark:text-indigo-300 border border-indigo-500/20" data-i18n="p1.category">
+                  ITSM &amp; ITIL
+                </span>
+                <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 px-2 py-1 rounded-md border border-slate-200/80 dark:border-white/10">
+                  ITSM-Processes/three-strike-rules.html
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2.5" data-i18n="p1.title">
+                ITIL Three-Strike Rule Workflow
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="p1.desc">
+                Sanitized operational governance model for incident follow-up, customer communication cadences, and automated SLA-compliant ticket closure.
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">ITIL</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Incident Management</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">SLA Governance</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Process Design</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+              <a
+                href="./ITSM-Processes/three-strike-rules.html"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white px-3.5 py-2.5 text-xs font-semibold transition-colors"
+              >
+                <span data-i18n="p1.ctaPrimary">Open Live Workflow</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                </svg>
+              </a>
+              <a
+                href="https://github.com/cristianmaciasredes/IT-Consultant-Projects/blob/main/ITSM-Processes/three-strike-rules.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-sky-400/50 px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors"
+              >
+                <span data-i18n="p1.ctaSecondary">View Source</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 2: AI-Ready ServiceNow KB Optimization -->
+          <article data-category="ai-kb" class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-sm hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition-all">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-sky-500/10 px-2.5 py-1 text-[11px] font-medium text-sky-700 dark:text-sky-300 border border-sky-500/20" data-i18n="p2.category">
+                  AI &amp; Knowledge Base
+                </span>
+                <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 px-2 py-1 rounded-md border border-slate-200/80 dark:border-white/10">
+                  Knowledge-Management-AI/
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2.5" data-i18n="p2.title">
+                AI-Ready ServiceNow KB Optimization
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="p2.desc">
+                Before-and-after documentation transformation framework designed to turn legacy technical articles into clean, scannable, semantic-ready assets for ServiceNow Now Assist and AI Search.
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">ServiceNow</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Now Assist</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">KCS</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">AI Search</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Markdown</span>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-4 border-t border-slate-200/80 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+              <button
+                id="openCompareModalBtn"
+                type="button"
+                class="flex-1 inline-flex items-center justify-center gap-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white px-3.5 py-2.5 text-xs font-semibold transition-colors"
+              >
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                </svg>
+                <span data-i18n="p2.ctaPrimary">Compare Legacy vs. Optimized</span>
+              </button>
+              <a
+                href="https://github.com/cristianmaciasredes/IT-Consultant-Projects/tree/main/Knowledge-Management-AI"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-sky-400/50 px-3.5 py-2.5 text-xs font-medium text-slate-700 dark:text-slate-200 transition-colors"
+              >
+                <span data-i18n="p2.ctaSecondary">View Files on GitHub</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- PROJECT CARD 3: Value Stream & ITSM Process Templates -->
+          <article data-category="automation itsm" class="project-card group flex flex-col justify-between rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 shadow-sm hover:border-sky-500/50 hover:shadow-lg hover:shadow-sky-500/5 transition-all">
+            <div>
+              <!-- Top Meta Row -->
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center rounded-md bg-emerald-500/10 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:text-emerald-300 border border-emerald-500/20" data-i18n="p3.category">
+                  Automation / ITSM
+                </span>
+                <span class="font-mono text-[11px] text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-white/5 px-2 py-1 rounded-md border border-slate-200/80 dark:border-white/10">
+                  README.md
+                </span>
+              </div>
+
+              <!-- Title & Description -->
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white group-hover:text-sky-600 dark:group-hover:text-sky-400 transition-colors mb-2.5" data-i18n="p3.title">
+                Value Stream &amp; ITSM Process Templates
+              </h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-5" data-i18n="p3.desc">
+                Reusable Lean Six Sigma and KCS documentation standards to reduce Mean Time to Resolve (MTTR) and eliminate operational bottlenecks.
+              </p>
+
+              <!-- Tags -->
+              <div class="flex flex-wrap gap-1.5 mb-6">
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Lean Six Sigma</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">VSM</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">KCS</span>
+                <span class="font-mono text-[11px] px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300">Documentation</span>
+              </div>
+            </div>
+
+            <!-- Action Button -->
+            <div class="pt-4 border-t border-slate-200/80 dark:border-white/10">
+              <a
+                href="https://github.com/cristianmaciasredes/IT-Consultant-Projects/blob/main/README.md"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full inline-flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 dark:border-white/15 bg-slate-50 dark:bg-white/5 hover:border-sky-400/60 hover:bg-slate-100 dark:hover:bg-white/10 px-4 py-2.5 text-xs font-semibold text-slate-800 dark:text-slate-100 transition-colors"
+              >
+                <span data-i18n="p3.ctaPrimary">View Documentation</span>
+                <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+                </svg>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CONSULTING METHODOLOGY SECTION
+    ========================================================== -->
+    <section id="methodology" class="py-16 sm:py-24 border-t border-slate-200/80 dark:border-white/10 bg-white/50 dark:bg-white/[0.02]">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-12">
+          <div class="font-mono text-xs uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-semibold mb-2" data-i18n="method.eyebrow">
+            Consulting Methodology
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white mb-3" data-i18n="method.title">
+            Systems-Thinking Approach
+          </h2>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400" data-i18n="method.subtitle">
+            Every workflow and knowledge artifact in this repository follows a structured three-stage lifecycle designed for measurable operational impact.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Step 01 -->
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 relative overflow-hidden">
+            <div class="font-mono text-3xl font-bold text-sky-500/25 dark:text-sky-400/20 mb-4">01</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="method.m1Title">
+              Audit &amp; Value Stream Mapping
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="method.m1Desc">
+              Identify friction, legacy bottlenecks, and unstructured knowledge silos across support tiers before introducing tooling or automation.
+            </p>
+          </div>
+
+          <!-- Step 02 -->
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 relative overflow-hidden">
+            <div class="font-mono text-3xl font-bold text-indigo-500/25 dark:text-indigo-400/20 mb-4">02</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="method.m2Title">
+              Standardization via ITIL &amp; KCS
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="method.m2Desc">
+              Apply repeatable governance rules, clear escalation paths, SLA-aligned cadences, and strict content templates that scale across teams.
+            </p>
+          </div>
+
+          <!-- Step 03 -->
+          <div class="rounded-2xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] p-6 relative overflow-hidden">
+            <div class="font-mono text-3xl font-bold text-emerald-500/25 dark:text-emerald-400/20 mb-4">03</div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white mb-2" data-i18n="method.m3Title">
+              AI-Ready Execution
+            </h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="method.m3Desc">
+              Optimize structure, metadata, and semantic clarity for ServiceNow Now Assist, RAG pipelines, and modern enterprise AI retrieval.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         CREDENTIALS & FRAMEWORKS STRIP
+    ========================================================== -->
+    <section id="credentials" class="py-14 sm:py-20 border-t border-slate-200/80 dark:border-white/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-xl mx-auto mb-10">
+          <div class="font-mono text-xs uppercase tracking-wider text-sky-600 dark:text-sky-400 font-semibold mb-2" data-i18n="cred.eyebrow">
+            Credentials &amp; Frameworks
+          </div>
+          <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white" data-i18n="cred.title">
+            Core Methodologies &amp; Certifications
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">ITIL 5 Foundations</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-indigo-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">KCS (Knowledge-Centered Service)</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Lean Six Sigma Black Belt</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-sky-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Scrum Master</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-indigo-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">Value Stream Mapping (VSM)</span>
+          </div>
+          <div class="flex items-center gap-3 rounded-xl border border-slate-200 dark:border-white/10 bg-white dark:bg-[#111827] px-4 py-3.5">
+            <span class="h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="text-sm font-medium text-slate-800 dark:text-slate-200">ServiceNow &amp; AI Search</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       FOOTER
+  ========================================================== -->
+  <footer class="border-t border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0B0F19] py-10">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <div class="font-mono text-xs font-semibold text-slate-900 dark:text-white">
+          cristianmacias / IT-Consultant-Projects
+        </div>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="footer.note">
+          All published workflows and knowledge templates are sanitized for portfolio demonstration.
+        </p>
+      </div>
+
+      <div class="flex items-center gap-5 text-xs font-medium text-slate-600 dark:text-slate-400">
+        <a href="https://github.com/cristianmaciasredes/IT-Consultant-Projects" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors" data-i18n="footer.repo">
+          Repository
+        </a>
+        <a href="https://github.com/cristianmaciasredes" target="_blank" rel="noopener noreferrer" class="hover:text-sky-600 dark:hover:text-sky-400 transition-colors" data-i18n="footer.profile">
+          GitHub Profile
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       INTERACTIVE MODAL: LEGACY VS. AI-OPTIMIZED KB COMPARISON
+  ========================================================== -->
+  <div
+    id="compareModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <!-- Backdrop -->
+    <div id="modalBackdrop" class="modal-backdrop fixed inset-0 bg-slate-950/75 backdrop-blur-sm opacity-0"></div>
+
+    <!-- Modal Panel -->
+    <div id="modalPanel" class="modal-panel relative z-10 w-full max-w-5xl max-h-[90vh] flex flex-col rounded-2xl border border-slate-200 dark:border-white/15 bg-white dark:bg-[#0F172A] shadow-2xl opacity-0 scale-95 overflow-hidden">
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between gap-4 px-5 py-4 border-b border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#111827]">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex h-2 w-2 rounded-full bg-sky-400"></span>
+            <h3 id="modalTitle" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white" data-i18n="modal.title">
+              ServiceNow KB Transformation: Legacy vs. AI-Optimized
+            </h3>
+          </div>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" data-i18n="modal.subtitle">
+            Side-by-side comparison showing KCS structure &amp; Now Assist semantic optimization.
+          </p>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Close Modal"
+          class="inline-flex items-center justify-center h-8 w-8 rounded-lg border border-slate-200 dark:border-white/10 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-white/10 transition-colors"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body: Side-by-Side Comparison -->
+      <div class="flex-1 overflow-y-auto p-5 grid grid-cols-1 lg:grid-cols-2 gap-5 code-scroll">
+
+        <!-- LEFT: Legacy Article -->
+        <div class="flex flex-col rounded-xl border border-rose-500/25 bg-rose-50/40 dark:bg-rose-950/15 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-rose-500/20 bg-rose-500/10">
+            <span class="font-mono text-xs font-semibold text-rose-700 dark:text-rose-300">legacy_article.md</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300" data-i18n="modal.beforeBadge">Before • Unstructured</span>
+          </div>
+          <pre class="p-4 font-mono text-xs leading-relaxed text-slate-700 dark:text-slate-300 whitespace-pre-wrap overflow-x-auto code-scroll">VPN not working fix
+
+Hi team, if a user calls saying they cant connect to the
+corporate VPN from home, usually it is because their MFA
+token expired or they are on an old client version.
+
+First ask them to reboot their laptop. If that doesnt work,
+check if they have AnyConnect v4.9 or older. Tell them to
+go to the IT portal (make sure they are on internet) and
+reinstall it. Also sometimes their AD account is locked so
+check Active Directory first!! If still broken escalate to
+Network L2 team with screenshot.
+
+Updated by John 2021 - please do not delete.</pre>
+          <div class="mt-auto px-4 py-3 border-t border-rose-500/20 bg-rose-500/5 text-xs text-rose-700 dark:text-rose-300 space-y-1">
+            <div class="font-semibold" data-i18n="modal.issuesTitle">AI &amp; KCS Gaps:</div>
+            <ul class="list-disc list-inside space-y-0.5 text-[11px] opacity-90">
+              <li data-i18n="modal.issue1">No metadata, error codes, or clear symptom hierarchy</li>
+              <li data-i18n="modal.issue2">Conversational prose degrades Now Assist &amp; AI Search retrieval</li>
+              <li data-i18n="modal.issue3">Missing structured escalation criteria &amp; verification steps</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- RIGHT: AI-Optimized Article -->
+        <div class="flex flex-col rounded-xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/15 overflow-hidden">
+          <div class="flex items-center justify-between px-4 py-2.5 border-b border-emerald-500/20 bg-emerald-500/10">
+            <span class="font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-300">optimized_article.md</span>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300" data-i18n="modal.afterBadge">After • AI &amp; KCS Ready</span>
+          </div>
+          <pre class="p-4 font-mono text-xs leading-relaxed text-slate-800 dark:text-slate-200 whitespace-pre-wrap overflow-x-auto code-scroll">---
+kb_id: KB0014820
+category: Network &amp; Remote Access
+applies_to: Cisco AnyConnect v5.x, Windows 11, macOS
+audience: Service Desk L1 / Now Assist
+---
+
+# Resolve Corporate VPN Connection Failure (MFA &amp; Client)
+
+## Symptoms
+- User receives "Authentication Failed" or timeout on VPN login.
+- Client version is outdated (v4.9 or earlier).
+
+## Resolution Steps
+1. **Verify Account Status:** Confirm Active Directory account
+   is unlocked and MFA token is active.
+2. **Validate Client Version:** Ensure Cisco AnyConnect v5.x
+   is installed; deploy via Company Portal if outdated.
+3. **Test Connectivity:** Prompt user to reconnect and verify
+   internal resource access.
+
+## Escalation Criteria
+Assign to **Network Operations L2** with error timestamp and
+client diagnostic bundle if failure persists after Step 3.</pre>
+          <div class="mt-auto px-4 py-3 border-t border-emerald-500/20 bg-emerald-500/5 text-xs text-emerald-700 dark:text-emerald-300 space-y-1">
+            <div class="font-semibold" data-i18n="modal.gainsTitle">Optimization Gains:</div>
+            <ul class="list-disc list-inside space-y-0.5 text-[11px] opacity-90">
+              <li data-i18n="modal.gain1">YAML frontmatter &amp; scannable H2 headers for semantic chunking</li>
+              <li data-i18n="modal.gain2">Deterministic numbered steps for Now Assist summarization</li>
+              <li data-i18n="modal.gain3">Explicit L2 escalation handoff reduces MTTR &amp; ticket bounce</li>
+            </ul>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="flex items-center justify-between gap-3 px-5 py-3.5 border-t border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-[#111827]">
+        <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">ESC to close</span>
+        <a
+          href="https://github.com/cristianmaciasredes/IT-Consultant-Projects/tree/main/Knowledge-Management-AI"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white px-4 py-2 text-xs font-semibold transition-colors"
+        >
+          <span data-i18n="modal.viewRepo">View Full Files on GitHub</span> &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VANILLA JAVASCRIPT: THEME, BILINGUAL I18N, FILTERS & MODAL
+  ========================================================== -->
+  <script>
+    (function () {
+      /* -------------------------------------------------------
+         1. TRANSLATION DICTIONARY (EN / ES)
+      -------------------------------------------------------- */
+      const translations = {
+        en: {
+          'nav.projects': 'Projects',
+          'nav.methodology': 'Methodology',
+          'nav.credentials': 'Credentials',
+          'nav.repo': 'GitHub Repo',
+
+          'hero.badge': 'ITSM • Knowledge Management • AI-Ready Documentation',
+          'hero.title': 'Structured IT Governance & AI-Ready Knowledge Architecture',
+          'hero.subtitle': 'A curated portfolio of sanitized ITIL operational workflows, Knowledge-Centered Service (KCS) frameworks, and ServiceNow Knowledge Base optimization templates engineered for Now Assist and enterprise AI Search.',
+          'hero.ctaPrimary': 'Explore Projects',
+          'hero.ctaSecondary': 'View Repository',
+
+          'stats.s1Title': '2,000+ KB Articles',
+          'stats.s1Sub': 'Standardized for enterprise search',
+          'stats.s2Title': 'ITIL & KCS Compliant',
+          'stats.s2Sub': 'Repeatable governance workflows',
+          'stats.s3Title': 'AI Search & Now Assist',
+          'stats.s3Sub': 'Semantic-ready documentation',
+
+          'projects.eyebrow': 'Repository Artifacts',
+          'projects.title': 'Featured Consulting Projects',
+
+          'filter.all': 'All',
+          'filter.itsm': 'ITSM & ITIL',
+          'filter.aikb': 'AI & Knowledge Base',
+          'filter.automation': 'Automation',
+
+          'p1.category': 'ITSM & ITIL',
+          'p1.title': 'ITIL Three-Strike Rule Workflow',
+          'p1.desc': 'Sanitized operational governance model for incident follow-up, customer communication cadences, and automated SLA-compliant ticket closure.',
+          'p1.ctaPrimary': 'Open Live Workflow',
+          'p1.ctaSecondary': 'View Source',
+
+          'p2.category': 'AI & Knowledge Base',
+          'p2.title': 'AI-Ready ServiceNow KB Optimization',
+          'p2.desc': 'Before-and-after documentation transformation framework designed to turn legacy technical articles into clean, scannable, semantic-ready assets for ServiceNow Now Assist and AI Search.',
+          'p2.ctaPrimary': 'Compare Legacy vs. Optimized',
+          'p2.ctaSecondary': 'View Files on GitHub',
+
+          'p3.category': 'Automation / ITSM',
+          'p3.title': 'Value Stream & ITSM Process Templates',
+          'p3.desc': 'Reusable Lean Six Sigma and KCS documentation standards to reduce Mean Time to Resolve (MTTR) and eliminate operational bottlenecks.',
+          'p3.ctaPrimary': 'View Documentation',
+
+          'method.eyebrow': 'Consulting Methodology',
+          'method.title': 'Systems-Thinking Approach',
+          'method.subtitle': 'Every workflow and knowledge artifact in this repository follows a structured three-stage lifecycle designed for measurable operational impact.',
+          'method.m1Title': 'Audit & Value Stream Mapping',
+          'method.m1Desc': 'Identify friction, legacy bottlenecks, and unstructured knowledge silos across support tiers before introducing tooling or automation.',
+          'method.m2Title': 'Standardization via ITIL & KCS',
+          'method.m2Desc': 'Apply repeatable governance rules, clear escalation paths, SLA-aligned cadences, and strict content templates that scale across teams.',
+          'method.m3Title': 'AI-Ready Execution',
+          'method.m3Desc': 'Optimize structure, metadata, and semantic clarity for ServiceNow Now Assist, RAG pipelines, and modern enterprise AI retrieval.',
+
+          'cred.eyebrow': 'Credentials & Frameworks',
+          'cred.title': 'Core Methodologies & Certifications',
+
+          'footer.note': 'All published workflows and knowledge templates are sanitized for portfolio demonstration.',
+          'footer.repo': 'Repository',
+          'footer.profile': 'GitHub Profile',
+
+          'modal.title': 'ServiceNow KB Transformation: Legacy vs. AI-Optimized',
+          'modal.subtitle': 'Side-by-side comparison showing KCS structure & Now Assist semantic optimization.',
+          'modal.beforeBadge': 'Before • Unstructured',
+          'modal.afterBadge': 'After • AI & KCS Ready',
+          'modal.issuesTitle': 'AI & KCS Gaps:',
+          'modal.issue1': 'No metadata, error codes, or clear symptom hierarchy',
+          'modal.issue2': 'Conversational prose degrades Now Assist & AI Search retrieval',
+          'modal.issue3': 'Missing structured escalation criteria & verification steps',
+          'modal.gainsTitle': 'Optimization Gains:',
+          'modal.gain1': 'YAML frontmatter & scannable H2 headers for semantic chunking',
+          'modal.gain2': 'Deterministic numbered steps for Now Assist summarization',
+          'modal.gain3': 'Explicit L2 escalation handoff reduces MTTR & ticket bounce',
+          'modal.viewRepo': 'View Full Files on GitHub',
+        },
+        es: {
+          'nav.projects': 'Proyectos',
+          'nav.methodology': 'Metodología',
+          'nav.credentials': 'Credenciales',
+          'nav.repo': 'Repo GitHub',
+
+          'hero.badge': 'ITSM • Gestión del Conocimiento • Documentación Lista para IA',
+          'hero.title': 'Gobernanza TI Estructurada y Arquitectura del Conocimiento Lista para IA',
+          'hero.subtitle': 'Portafolio curado de flujos operativos ITIL anonimizados, marcos KCS (Knowledge-Centered Service) y plantillas de optimización de Knowledge Base en ServiceNow diseñadas para Now Assist y AI Search.',
+          'hero.ctaPrimary': 'Explorar Proyectos',
+          'hero.ctaSecondary': 'Ver Repositorio',
+
+          'stats.s1Title': '+2.000 Artículos KB',
+          'stats.s1Sub': 'Estandarizados para búsqueda empresarial',
+          'stats.s2Title': 'Flujos ITIL y KCS',
+          'stats.s2Sub': 'Gobernanza operativa repetible',
+          'stats.s3Title': 'AI Search y Now Assist',
+          'stats.s3Sub': 'Documentación lista para semántica IA',
+
+          'projects.eyebrow': 'Artefactos del Repositorio',
+          'projects.title': 'Proyectos de Consultoría Destacados',
+
+          'filter.all': 'Todos',
+          'filter.itsm': 'ITSM e ITIL',
+          'filter.aikb': 'IA y Knowledge Base',
+          'filter.automation': 'Automatización',
+
+          'p1.category': 'ITSM e ITIL',
+          'p1.title': 'Flujo de Regla de Tres Avisos (ITIL)',
+          'p1.desc': 'Modelo de gobernanza operativa anonimizado para seguimiento de incidencias, cadencias de comunicación con el cliente y cierre automatizado de tickets conforme a SLA.',
+          'p1.ctaPrimary': 'Abrir Flujo Interactivo',
+          'p1.ctaSecondary': 'Ver Código',
+
+          'p2.category': 'IA y Knowledge Base',
+          'p2.title': 'Optimización KB ServiceNow para IA',
+          'p2.desc': 'Marco de transformación antes/después diseñado para convertir artículos técnicos heredados en activos limpios, escaneables y listos para ServiceNow Now Assist y AI Search.',
+          'p2.ctaPrimary': 'Comparar Legacy vs. Optimizado',
+          'p2.ctaSecondary': 'Ver Archivos en GitHub',
+
+          'p3.category': 'Automatización / ITSM',
+          'p3.title': 'Plantillas Value Stream y Procesos ITSM',
+          'p3.desc': 'Estándares reutilizables de Lean Six Sigma y KCS para reducir el Tiempo Medio de Resolución (MTTR) y eliminar cuellos de botella operativos.',
+          'p3.ctaPrimary': 'Ver Documentación',
+
+          'method.eyebrow': 'Metodología de Consultoría',
+          'method.title': 'Enfoque de Pensamiento Sistémico',
+          'method.subtitle': 'Cada flujo y artefacto de conocimiento en este repositorio sigue un ciclo de vida estructurado en tres etapas orientado a impacto operativo medible.',
+          'method.m1Title': 'Auditoría y Value Stream Mapping',
+          'method.m1Desc': 'Identificar fricciones, cuellos de botella heredados y silos de conocimiento desestructurados entre niveles de soporte antes de automatizar.',
+          'method.m2Title': 'Estandarización mediante ITIL y KCS',
+          'method.m2Desc': 'Aplicar reglas de gobernanza repetibles, rutas claras de escalado, cadencias alineadas a SLA y plantillas estrictas que escalen entre equipos.',
+          'method.m3Title': 'Ejecución Lista para IA',
+          'method.m3Desc': 'Optimizar estructura, metadatos y claridad semántica para ServiceNow Now Assist, pipelines RAG y recuperación moderna con IA empresarial.',
+
+          'cred.eyebrow': 'Credenciales y Marcos',
+          'cred.title': 'Metodologías Clave y Certificaciones',
+
+          'footer.note': 'Todos los flujos y plantillas publicados han sido anonimizados para demostración de portafolio.',
+          'footer.repo': 'Repositorio',
+          'footer.profile': 'Perfil de GitHub',
+
+          'modal.title': 'Transformación KB ServiceNow: Legacy vs. Optimizado para IA',
+          'modal.subtitle': 'Comparativa lado a lado que muestra estructura KCS y optimización semántica para Now Assist.',
+          'modal.beforeBadge': 'Antes • Sin Estructura',
+          'modal.afterBadge': 'Después • Listo para IA y KCS',
+          'modal.issuesTitle': 'Brechas de IA y KCS:',
+          'modal.issue1': 'Sin metadatos, códigos de error ni jerarquía clara de síntomas',
+          'modal.issue2': 'La prosa conversacional degrada la recuperación en Now Assist y AI Search',
+          'modal.issue3': 'Faltan criterios claros de escalado y pasos de verificación',
+          'modal.gainsTitle': 'Mejoras Obtenidas:',
+          'modal.gain1': 'Frontmatter YAML y encabezados H2 escaneables para chunking semántico',
+          'modal.gain2': 'Pasos numerados deterministas para resúmenes precisos en Now Assist',
+          'modal.gain3': 'Escalado explícito a Nivel 2 que reduce el MTTR y rebotes de tickets',
+          'modal.viewRepo': 'Ver Archivos Completos en GitHub',
+        },
+      };
+
+      /* -------------------------------------------------------
+         2. LANGUAGE SWITCHER (DEFAULT: EN)
+      -------------------------------------------------------- */
+      let currentLang = localStorage.getItem('itcp-lang') || 'en';
+      const langToggle = document.getElementById('langToggle');
+      const langEN = document.getElementById('langEN');
+      const langES = document.getElementById('langES');
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        localStorage.setItem('itcp-lang', lang);
+        document.documentElement.lang = lang;
+
+        const dict = translations[lang] || translations.en;
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        // Update toggle pill active styles
+        if (lang === 'en') {
+          langEN.className = 'px-2 py-1 rounded-md bg-white dark:bg-sky-500/20 text-slate-900 dark:text-sky-300 shadow-sm transition-colors';
+          langES.className = 'px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 transition-colors';
+        } else {
+          langES.className = 'px-2 py-1 rounded-md bg-white dark:bg-sky-500/20 text-slate-900 dark:text-sky-300 shadow-sm transition-colors';
+          langEN.className = 'px-2 py-1 rounded-md text-slate-500 dark:text-slate-400 transition-colors';
+        }
+      }
+
+      langToggle.addEventListener('click', () => {
+        applyLanguage(currentLang === 'en' ? 'es' : 'en');
+      });
+
+      applyLanguage(currentLang);
+
+      /* -------------------------------------------------------
+         3. DARK / LIGHT THEME TOGGLE
+      -------------------------------------------------------- */
+      const themeToggle = document.getElementById('themeToggle');
+      themeToggle.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('itcp-theme', isDark ? 'dark' : 'light');
+      });
+
+      /* -------------------------------------------------------
+         4. MOBILE NAVIGATION MENU
+      -------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+
+      mobileMenuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+
+      /* -------------------------------------------------------
+         5. PROJECT CATEGORY FILTER TABS
+      -------------------------------------------------------- */
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+
+      const activeClasses = ['border-sky-500/40', 'bg-sky-500/15', 'text-sky-700', 'dark:text-sky-300'];
+      const inactiveClasses = ['border-slate-200', 'dark:border-white/10', 'bg-white', 'dark:bg-white/5', 'text-slate-600', 'dark:text-slate-300'];
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button styling
+          filterBtns.forEach((b) => {
+            b.classList.remove(...activeClasses);
+            b.classList.add(...inactiveClasses);
+          });
+          btn.classList.remove(...inactiveClasses);
+          btn.classList.add(...activeClasses);
+
+          // Filter cards
+          projectCards.forEach((card) => {
+            const categories = (card.getAttribute('data-category') || '').split(' ');
+            if (filter === 'all' || categories.includes(filter)) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      /* -------------------------------------------------------
+         6. INTERACTIVE COMPARISON MODAL
+      -------------------------------------------------------- */
+      const modal = document.getElementById('compareModal');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalPanel = document.getElementById('modalPanel');
+      const openModalBtn = document.getElementById('openCompareModalBtn');
+      const closeModalBtn = document.getElementById('closeModalBtn');
+
+      function openModal() {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        document.body.classList.add('overflow-hidden');
+
+        // Trigger transition on next animation frame
+        requestAnimationFrame(() => {
+          modalBackdrop.classList.remove('opacity-0');
+          modalPanel.classList.remove('opacity-0', 'scale-95');
+          modalPanel.classList.add('opacity-100', 'scale-100');
+        });
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.add('opacity-0');
+        modalPanel.classList.remove('opacity-100', 'scale-100');
+        modalPanel.classList.add('opacity-0', 'scale-95');
+
+        setTimeout(() => {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }, 200);
+      }
+
+      openModalBtn.addEventListener('click', openModal);
+      closeModalBtn.addEventListener('click', closeModal);
+      modalBackdrop.addEventListener('click', closeModal);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+          closeModal();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
